@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants entdecken</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1 class="seitentitel">Restaurants <em>entdecken</em></h1>
+
+        <div class="filterleiste">
+            <label class="filter-feld" for="ort-filter">
+                Ort
+                <select id="ort-filter">
+                    <option value="">Alle Orte</option>
+                </select>
+            </label>
+
+            <label class="filter-feld" for="kueche-filter">
+                Küche
+                <select id="kueche-filter">
+                    <option value="">Alle Küchen</option>
+                </select>
+            </label>
+
+            <label class="filter-vegi">
+                <input type="checkbox" id="vegi-filter">
+                Vegetarische Gerichte verfügbar
+            </label>
+        </div>
+
+
+        <section class="restaurant-liste" aria-label="Restaurantliste"></section>
+
+        <p id="filter-hinweis" hidden>
+            Keine Restaurants für diese Auswahl gefunden. Bitte ändere einen Filter.
+        </p>
+        <template id="restaurant-vorlage">
+            <article class="restaurant">
+                <img class="restaurant-bild" alt="">
+                <h2></h2>
+                <p class="ort-kueche"></p>
+                <p class="vegi-hinweis">vegetarische Gerichte verfügbar</p>
+                <button type="button" class="anfrage-button">Tisch anfragen</button>
+            </article>
+        </template>
+
+        
+        <section id="anfrage-bereich" hidden>
+            <h2 id="anfrage-titel"></h2>
+            <p>Du kannst deinen Tisch ohne Konto anfragen.</p>
+            <form id="anfrage-formular">
+                <input type="hidden" id="restaurant-id" name="restaurantId">
+                <p>
+                    <label>
+                        Datum
+                        <input type="date" name="datum" required>
+                    </label>
+                </p>
+
+                <p>
+                    <label>
+                        Gewünschte Uhrzeit
+                        <input type="time" name="uhrzeit" required>
+                    </label>
+                </p>
+
+                <p>
+                    <label>
+                        Anzahl Gäste
+                        <input type="number" name="anzahlGaeste" min="1" value="2" required>
+                    </label>
+                </p>
+
+                <p>
+                    <label>
+                        Dein Name
+                        <input type="text" name="gastname" autocomplete="name" required>
+                    </label>
+                </p>
+
+                <p>
+                    <label>
+                        Deine E-Mail-Adresse
+                        <input type="email" name="email" autocomplete="email" required>
+                    </label>
+                </p>
+
+                <button type="submit">Eingabe prüfen</button>
+                <p id="anfrage-vorschau" role="status"></p>
+            </form>
+        </section>
+    </main>
+    
+</body>
+</html>
